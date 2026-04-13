@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Inscription • ThermoLab{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <section class="glass-card auth-showcase" style="justify-content:center;">
+        <div>
+            <span class="kicker">Thermodynamique</span>
+            <h1 class="showcase-title">Inscription</h1>
+            <p class="showcase-text">
+                Créez un compte pour accéder au calculateur.
+            </p>
+        </div>
+    </section>
+
+    <section class="glass-card auth-panel">
+        <span class="kicker">Compte</span>
+        <h1>Créer un compte</h1>
+        <p>Renseignez les champs suivants.</p>
+
+        <form method="POST">
+            <div class="field">
+                <label for="full_name">Nom complet</label>
+                <input type="text" id="full_name" name="full_name" placeholder="Votre nom complet" value="{{ form_data.full_name }}" required>
+            </div>
+            <div class="field">
+                <label for="email">Adresse email</label>
+                <input type="email" id="email" name="email" placeholder="exemple@email.com" value="{{ form_data.email }}" required>
+            </div>
+            <div class="field">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" placeholder="Au moins 6 caractères" required>
+            </div>
+            <div class="field">
+                <label for="confirm_password">Confirmer le mot de passe</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirmer le mot de passe" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Inscription</button>
+        </form>
+
+        <div class="auth-footer">
+            Déjà inscrit ? <a href="{{ url_for('login') }}">Connexion</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

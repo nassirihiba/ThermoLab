@@ -1,0 +1,352 @@
+{% extends 'base.html' %}
+{% block title %}Accueil • ThermoLab{% endblock %}
+{% block extra_styles %}
+<style>
+    .hero {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    .panel {
+        border-radius: 26px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        background: rgba(9, 18, 35, 0.74);
+        box-shadow: 0 24px 80px rgba(2, 8, 23, 0.36);
+        backdrop-filter: blur(16px);
+    }
+    .hero-main, .hero-user, .form-panel, .result-panel {
+        padding: 28px;
+    }
+    .hero-title {
+        font-size: clamp(2rem, 5vw, 3.3rem);
+        line-height: 1.05;
+        margin: 12px 0;
+    }
+    .hero-text, .section-head p, .empty-note, .formula-box {
+        color: #b8c4d6;
+        line-height: 1.7;
+    }
+    .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+    }
+    .badge-item {
+        padding: 9px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        background: rgba(15, 23, 42, 0.86);
+        color: #dbeafe;
+        font-weight: 600;
+        font-size: 0.92rem;
+    }
+    .hero-user {
+        display: grid;
+        gap: 12px;
+        align-content: start;
+    }
+    .user-card {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(79, 140, 255, 0.14), rgba(124, 58, 237, 0.12));
+        border: 1px solid rgba(79, 140, 255, 0.16);
+    }
+    .user-card span { color: #9fb0c8; font-size: 0.86rem; }
+    .user-card strong { display: block; margin-top: 6px; font-size: 1.05rem; }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 20px;
+        align-items: start;
+    }
+    .section-head h2 {
+        margin: 0 0 8px;
+        font-size: 1.35rem;
+    }
+    .input-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 18px;
+    }
+    .field-box {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.84);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .field-box label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+    .field-box input {
+        width: 100%;
+        padding: 14px 15px;
+        border-radius: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        background: rgba(2, 6, 23, 0.62);
+        color: var(--text);
+        font-size: 1rem;
+    }
+    .field-box input:focus {
+        outline: none;
+        border-color: rgba(79, 140, 255, 0.7);
+        box-shadow: 0 0 0 4px rgba(79, 140, 255, 0.14);
+    }
+    .field-box small { display: block; margin-top: 10px; color: #94a3b8; }
+    .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+    }
+
+    .result-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+    }
+    .result-card {
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.86);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .result-card span {
+        display: block;
+        color: #94a3b8;
+        font-size: 0.84rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+    }
+    .result-card strong {
+        display: block;
+        font-size: 1.45rem;
+        margin-bottom: 8px;
+    }
+    .summary-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+    }
+    .pill {
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.92rem;
+    }
+    .pill-green {
+        color: #bbf7d0;
+        background: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.16);
+    }
+    .pill-blue {
+        color: #bae6fd;
+        background: rgba(6, 182, 212, 0.12);
+        border: 1px solid rgba(6, 182, 212, 0.16);
+    }
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+    }
+    .detail-card {
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.84);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .detail-card h3 { margin: 0 0 12px; font-size: 1rem; }
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px dashed rgba(148, 163, 184, 0.12);
+    }
+    .detail-row:last-child { border-bottom: 0; }
+    .detail-row span { color: #94a3b8; }
+    .formula-box {
+        margin-top: 18px;
+        padding: 18px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(79, 140, 255, 0.12), rgba(6, 182, 212, 0.10));
+        border: 1px solid rgba(79, 140, 255, 0.16);
+    }
+    .empty-state {
+        display: grid;
+        place-items: center;
+        min-height: 420px;
+        text-align: center;
+    }
+    .footer-note {
+        text-align: center;
+        color: #94a3b8;
+        margin-top: 18px;
+        font-size: 0.92rem;
+    }
+    @media (max-width: 1050px) {
+        .hero, .content-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+        .hero-main, .hero-user, .form-panel, .result-panel { padding: 22px; }
+        .input-grid, .result-grid, .detail-grid { grid-template-columns: 1fr; }
+        .actions { flex-direction: column; }
+        .actions .btn { width: 100%; }
+        .detail-row { flex-direction: column; gap: 4px; }
+    }
+</style>
+{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="panel hero-main">
+        <span class="kicker">Calculateur</span>
+        <h1 class="hero-title">Pression de bulle</h1>
+        <p class="hero-text">
+            Mélange benzène / toluène — loi de Raoult et équation d'Antoine.
+        </p>
+        <div class="badge-row">
+            <div class="badge-item">Loi de Raoult</div>
+            <div class="badge-item">Équation d'Antoine</div>
+            <div class="badge-item">Benzène / Toluène</div>
+        </div>
+    </div>
+
+    <aside class="panel hero-user">
+        <div class="user-card">
+            <span>Utilisateur</span>
+            <strong>{{ current_user.full_name }}</strong>
+        </div>
+        <div class="user-card">
+            <span>Email</span>
+            <strong>{{ current_user.email }}</strong>
+        </div>
+        <div class="user-card">
+            <span>Statut</span>
+            <strong>Connecté</strong>
+        </div>
+    </aside>
+</section>
+
+<section class="content-grid">
+    <div class="panel form-panel">
+        <div class="section-head">
+            <h2>Entrées</h2>
+            <p>Saisissez x₁ et la température.</p>
+        </div>
+
+        <form method="POST">
+            <div class="input-grid">
+                <div class="field-box">
+                    <label for="x1">x₁ — fraction molaire du benzène</label>
+                    <input type="number" step="any" min="0" max="1" id="x1" name="x1" value="{{ form_data.x1 }}" placeholder="0.40" required>
+                    <small>x₂ = 1 − x₁</small>
+                </div>
+                <div class="field-box">
+                    <label for="temperature">Température (°C)</label>
+                    <input type="number" step="any" id="temperature" name="temperature" value="{{ form_data.temperature }}" placeholder="80" required>
+                    <small>Conversion automatique en Kelvin</small>
+                </div>
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Calculer</button>
+                <a class="btn btn-secondary" href="{{ url_for('index') }}">Réinitialiser</a>
+                <a class="btn btn-secondary" href="#equations">Équations</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="panel result-panel">
+        {% if result %}
+            <div class="section-head">
+                <h2>Résultats</h2>
+                <p>Valeurs calculées du mélange.</p>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <span>Pression de bulle</span>
+                    <strong>{{ result.p_bulle }} kPa</strong>
+                    <div>Pression totale</div>
+                </div>
+                <div class="result-card">
+                    <span>y₁</span>
+                    <strong>{{ result.y1 }}</strong>
+                    <div>Benzène vapeur</div>
+                </div>
+                <div class="result-card">
+                    <span>y₂</span>
+                    <strong>{{ result.y2 }}</strong>
+                    <div>Toluène vapeur</div>
+                </div>
+                <div class="result-card">
+                    <span>α₁₂</span>
+                    <strong>{{ result.alpha_12 }}</strong>
+                    <div>Volatilité relative</div>
+                </div>
+            </div>
+
+            <div class="summary-row">
+                <div class="pill pill-green">y₁ + y₂ = {{ result.sum_y }}</div>
+                <div class="pill pill-blue">Écart = {{ result.deviation }}</div>
+            </div>
+
+            <div class="detail-grid">
+                <article class="detail-card">
+                    <h3>Données d'entrée</h3>
+                    <div class="detail-row"><span>Température</span><strong>{{ result.temperature_c }} °C</strong></div>
+                    <div class="detail-row"><span>Température</span><strong>{{ result.temperature_k }} K</strong></div>
+                    <div class="detail-row"><span>x₁</span><strong>{{ result.x1 }}</strong></div>
+                    <div class="detail-row"><span>x₂</span><strong>{{ result.x2 }}</strong></div>
+                </article>
+                <article class="detail-card">
+                    <h3>Pressions saturantes</h3>
+                    <div class="detail-row"><span>Benzène</span><strong>{{ result.psat_benzene }} kPa</strong></div>
+                    <div class="detail-row"><span>Toluène</span><strong>{{ result.psat_toluene }} kPa</strong></div>
+                    <div class="detail-row"><span>Conclusion</span><strong>{{ 'Benzène plus volatil' if result.psat_benzene > result.psat_toluene else 'Toluène plus volatil' }}</strong></div>
+                </article>
+                <article class="detail-card">
+                    <h3>Antoine — Benzène</h3>
+                    <div class="detail-row"><span>A</span><strong>{{ result.benzene_coeffs.A }}</strong></div>
+                    <div class="detail-row"><span>B</span><strong>{{ result.benzene_coeffs.B }}</strong></div>
+                    <div class="detail-row"><span>C</span><strong>{{ result.benzene_coeffs.C }}</strong></div>
+                    <div class="detail-row"><span>Plage</span><strong>{{ result.benzene_coeffs.range }}</strong></div>
+                </article>
+                <article class="detail-card">
+                    <h3>Antoine — Toluène</h3>
+                    <div class="detail-row"><span>A</span><strong>{{ result.toluene_coeffs.A }}</strong></div>
+                    <div class="detail-row"><span>B</span><strong>{{ result.toluene_coeffs.B }}</strong></div>
+                    <div class="detail-row"><span>C</span><strong>{{ result.toluene_coeffs.C }}</strong></div>
+                    <div class="detail-row"><span>Plage</span><strong>{{ result.toluene_coeffs.range }}</strong></div>
+                </article>
+            </div>
+
+            <div id="equations" class="formula-box">
+                <strong>Équations utilisées</strong><br>
+                log<sub>10</sub>(P) = A − B / (T + C)<br>
+                P<sub>bulle</sub> = x<sub>1</sub>P<sub>1</sub><sup>sat</sup> + x<sub>2</sub>P<sub>2</sub><sup>sat</sup><br>
+                y<sub>1</sub> = (x<sub>1</sub>P<sub>1</sub><sup>sat</sup>) / P<sub>bulle</sub><br>
+                y<sub>2</sub> = (x<sub>2</sub>P<sub>2</sub><sup>sat</sup>) / P<sub>bulle</sub>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div>
+                    <span class="kicker">Prêt</span>
+                    <h2>Aucun calcul</h2>
+                    <p class="empty-note">Saisissez les données pour afficher les résultats.</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<div class="footer-note">ThermoLab — Calcul de la pression de bulle</div>
+{% endblock %}

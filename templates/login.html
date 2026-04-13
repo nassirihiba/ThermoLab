@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Connexion • ThermoLab{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <section class="glass-card auth-showcase" style="justify-content:center;">
+        <div>
+            <span class="kicker">Thermodynamique</span>
+            <h1 class="showcase-title">Connexion</h1>
+            <p class="showcase-text">
+                Accédez au calculateur de pression de bulle du mélange benzène / toluène.
+            </p>
+        </div>
+    </section>
+
+    <section class="glass-card auth-panel">
+        <span class="kicker">Accès</span>
+        <h1>Se connecter</h1>
+        <p>Entrez vos identifiants.</p>
+
+        <form method="POST">
+            <div class="field">
+                <label for="email">Adresse email</label>
+                <input type="email" id="email" name="email" placeholder="exemple@email.com" value="{{ form_data.email }}" required>
+            </div>
+            <div class="field">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" placeholder="Mot de passe" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Connexion</button>
+        </form>
+
+        <div class="auth-footer">
+            Pas de compte ? <a href="{{ url_for('register') }}">Créer un compte</a>
+        </div>
+    </section>
+</div>
+{% endblock %}
